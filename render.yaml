@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: axdeck-remote
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run start:remote
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOWED_ORIGINS
+        sync: false   # e.g. https://your-app.vercel.app
